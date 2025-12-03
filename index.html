@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外国人等级考试 - 测试你的中国互联网文化水平</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: radial-gradient(1000px 600px at 20% 20%, #fff 0%, #fbe8e8 40%, #f0f0f0 70%, #e8e8e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dragon-banner {
+            width: 100%;
+            border-bottom: 4px solid #FFD700;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .dragon-banner img {
+            width: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
+        .page {
+            display: none;
+            padding: 40px 30px;
+            min-height: 500px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 开始页面样式 */
+        .start-page {
+            text-align: center;
+        }
+
+        .title {
+            font-size: 2.5em;
+            color: #DC143C;
+            margin-bottom: 20px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .title::before {
+            content: '🐉';
+            position: absolute;
+            left: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+
+        .title::after {
+            content: '🐉';
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .emoji-strip {
+            font-size: 26px;
+            margin: 10px 0 20px;
+            letter-spacing: 6px;
+        }
+
+        .description {
+            background: linear-gradient(135deg, #FFF8DC 0%, #F0E68C 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #FFD700;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #DC143C 0%, #B22222 100%);
+            color: white;
+            border: 3px solid #FFD700;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(135deg, #B22222 0%, #8B0000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 20, 60, 0.4);
+        }
+
+        /* 答题页面样式 */
+        .quiz-page {
+            position: relative;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .timer {
+            color: #DC143C;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .timer.warning {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #f0f0f0;
+        }
+
+        .question-image {
+            width: 100%;
+            border-radius: 12px;
+            margin: 10px 0 20px;
+            border: 2px solid #f0f0f0;
+            max-height: 240px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .image-fallback {
+            width: 100%;
+            border-radius: 12px;
+            margin: 10px 0 20px;
+            border: 2px solid #f0f0f0;
+            padding: 30px;
+            text-align: center;
+            color: #DC143C;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE4E1 100%);
+            font-size: 1.05em;
+        }
+
+        .audio-control {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .audio-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #333;
+            border: 2px solid #FF8C00;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .audio-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #DC143C;
+            padding: 14px 16px 14px 76px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            min-height: 56px;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            background: #FFF8DC;
+            border-color: #FFD700;
+            transform: translateY(-1px);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-color: #FF8C00;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .option-btn::before {
+            content: attr(data-option);
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #DC143C;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .option-btn.selected::before {
+            background: #FF8C00;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #DC143C 0%, #B22222 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .next-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #B22222 0%, #8B0000 100%);
+            transform: translateY(-2px);
+        }
+
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* 结果页面样式 */
+        .result-page {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#DC143C 0deg, #DC143C var(--score-deg), #f0f0f0 var(--score-deg), #f0f0f0 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .score-text {
+            font-size: 3em;
+            font-weight: bold;
+            color: #DC143C;
+            z-index: 1;
+            position: relative;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 3px solid #FF8C00;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            animation: glowPulse 2.5s ease-in-out infinite;
+            will-change: box-shadow;
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 10px rgba(255,215,0,0.4), 0 5px 15px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255,215,0,0.8), 0 12px 25px rgba(255, 215, 0, 0.5); }
+            100% { box-shadow: 0 0 10px rgba(255,215,0,0.4), 0 5px 15px rgba(255, 215, 0, 0.3); }
+        }
+
+        .result-title {
+            font-size: 1.8em;
+            color: #DC143C;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-description {
+            background: linear-gradient(135deg, #FFF8DC 0%, #F0E68C 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #FFD700;
+            color: #333;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .restart-btn, .share-btn {
+            background: linear-gradient(135deg, #DC143C 0%, #B22222 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 2px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restart-btn:hover, .share-btn:hover {
+            background: linear-gradient(135deg, #B22222 0%, #8B0000 100%);
+            transform: translateY(-2px);
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);
+        }
+
+        .share-btn:hover {
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .page {
+                padding: 30px 20px;
+                min-height: 400px;
+            }
+
+            .title {
+                font-size: 2em;
+            }
+
+            .title::before, .title::after {
+                display: none;
+            }
+
+            .question-text {
+                font-size: 1.2em;
+            }
+
+            .option-btn {
+                font-size: 1em;
+                padding: 12px 15px 12px 84px;
+                min-height: 60px;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-circle::before {
+                width: 120px;
+                height: 120px;
+            }
+
+            .score-text {
+                font-size: 2.5em;
+            }
+
+            .result-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .restart-btn, .share-btn {
+                width: 200px;
+            }
+        }
+
+        /* 装饰元素 */
+        .decoration {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .decoration.top-left {
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+        }
+
+        .decoration.top-right {
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+        }
+
+        .decoration.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            font-size: 2em;
+        }
+
+        .decoration.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            font-size: 2em;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 600ms linear;
+            background-color: rgba(255,255,255,0.5);
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 8px;
+            height: 14px;
+            opacity: 0.9;
+            transform: rotate(15deg);
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* 隐藏类 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Canvas分享图样式 */
+        #shareCanvas {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 装饰元素 -->
+        <div class="decoration top-left">🏮</div>
+        <div class="decoration top-right">🏮</div>
+        <div class="decoration bottom-left">🎋</div>
+        <div class="decoration bottom-right">🎋</div>
+
+        <!-- 开始页面 -->
+        <div id="startPage" class="page start-page active">
+            <div class="dragon-banner">
+                <img alt="龙纹" loading="lazy" style="height:120px;object-fit:cover" src="https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=red%20and%20gold%20Chinese%20dragon%20banner%20pattern%20with%20traditional%20clouds%20and%20waves%2C%20clean%20vector%2C%20center%20emblem%2C%20elegant%2C%20high%20detail%2C%20decorative%20header&image_size=landscape_16_9" />
+            </div>
+            <h1 class="title">外国人等级考试</h1>
+            <p class="subtitle">测试你的中国互联网文化水平</p>
+            <div class="emoji-strip">🏮🧧🐉🇨🇳✨ · 🌍✈️🗽🤝🙂</div>
+            <div class="description">
+                <p>🎯 通过10道趣味文化题目，测试你对中国互联网文化的理解程度</p>
+                <p>⏰ 每题限时30秒，考验你的反应速度和文化积累</p>
+                <p>🏆 获得你的专属等级认证，看看你是"大冤种"还是"显眼包"</p>
+            </div>
+            <button id="startBtn" class="start-btn">开始考试</button>
+        </div>
+
+        <!-- 答题页面 -->
+        <div id="quizPage" class="page quiz-page">
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progressText">第 1 题 / 共 10 题</span>
+                    <span id="timer" class="timer">30</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div id="audioControl" class="audio-control hidden">
+                    <button id="audioPlayBtn" class="audio-btn">▶️ 播放题目朗读</button>
+                </div>
+                <div id="questionText" class="question-text">题目加载中...</div>
+                <img id="questionImage" class="question-image hidden" alt="题目图片" />
+                <div id="imageFallback" class="image-fallback hidden">🐉 图片加载失败，已显示示意图</div>
+                <div id="optionsContainer" class="options-container"></div>
+            </div>
+
+            <div class="navigation">
+                <button id="nextBtn" class="next-btn" disabled>下一题</button>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="resultPage" class="page result-page">
+            <div class="score-circle" id="scoreCircle" style="--score-deg: 0deg">
+                <div class="score-text" id="scoreText">0/10</div>
+            </div>
+            
+            <div class="level-badge" id="levelBadge">HSK 1-3 级</div>
+            <div class="result-title" id="resultTitle">纯度 99% 的大冤种（懵）</div>
+            <div class="result-description" id="resultDescription">
+                评价描述加载中...
+            </div>
+
+            <div class="result-actions">
+                <button id="restartBtn" class="restart-btn">重新测试</button>
+                <button id="shareBtn" class="share-btn">生成分享图</button>
+            </div>
+            <div id="qrPreview" style="margin-top:20px" class="hidden"></div>
+        </div>
+    </div>
+
+    <!-- Canvas元素用于生成分享图 -->
+    <canvas id="shareCanvas" width="600" height="800"></canvas>
+
+    <script>
+        // 应用状态管理
+        const appState = {
+            currentState: 'start', // start | quiz | result
+            currentQuestion: 0,
+            userAnswers: [],
+            score: 0,
+            timeLeft: 30,
+            timer: null,
+            selectedOption: null,
+            quizQuestions: [],
+            imageLoadToken: 0
+        };
+
+        // 题目数据
+        const questions = [
+            {
+                id: 1,
+                question: "当你听到'666'时，应该回复什么？",
+                options: {
+                    A: "谢谢夸奖",
+                    B: "666666",
+                    C: "基操勿6",
+                    D: "不敢当"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 2,
+                question: "'YYDS'是什么意思？",
+                type: 'audio',
+                audioText: "请听题：网络用语YYDS是什么意思？",
+                options: {
+                    A: "永远的神",
+                    B: "一言难尽",
+                    C: "有点意思",
+                    D: "一样的事"
+                },
+                correct_answer: "A"
+            },
+            {
+                id: 3,
+                question: "'我裂开了'表达什么情绪？",
+                options: {
+                    A: "非常开心",
+                    B: "极度震惊或崩溃",
+                    C: "身体疼痛",
+                    D: "天气很冷"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 4,
+                question: "'蚌埠住了'是什么意思？",
+                options: {
+                    A: "来自蚌埠的人",
+                    B: "坚持不住了",
+                    C: "住在蚌埠",
+                    D: "蚌埠特产"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 5,
+                question: "'内卷'最初来源于哪个领域？",
+                options: {
+                    A: "农业",
+                    B: "教育",
+                    C: "人类学",
+                    D: "经济学"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 6,
+                question: "'破防了'最初用于什么场景？",
+                options: {
+                    A: "游戏",
+                    B: "体育",
+                    C: "军事",
+                    D: "建筑"
+                },
+                correct_answer: "A"
+            },
+            {
+                id: 7,
+                question: "听力题：'我自闭了'最可能的意思？",
+                type: 'audio',
+                audioText: "请听题：他说我自闭了，最可能的意思是什么？",
+                options: {
+                    A: "被诊断患有自闭症",
+                    B: "想一个人静静",
+                    C: "在游戏里输了心情不好",
+                    D: "获得了某项重大成就"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 8,
+                question: "'小丑竟是我自己'表达什么？",
+                options: {
+                    A: "自嘲和尴尬",
+                    B: "职业介绍",
+                    C: "喜欢马戏",
+                    D: "化妆技巧"
+                },
+                correct_answer: "A"
+            },
+            {
+                id: 9,
+                question: "'社死'是什么意思？",
+                options: {
+                    A: "社会性死亡",
+                    B: "社区死亡",
+                    C: "社交死亡",
+                    D: "社团解散"
+                },
+                correct_answer: "A"
+            },
+            {
+                id: 10,
+                question: "'摆烂'的反义词是什么？",
+                options: {
+                    A: "内卷",
+                    B: "躺平",
+                    C: "努力",
+                    D: "奋斗"
+                },
+                correct_answer: "C"
+            }
+        ,
+            {
+                id: 11,
+                question: "在饭店端来一壶白开水，你最恰当的反应是？",
+                options: {
+                    A: "礼貌拒绝并要求冰可乐",
+                    B: "大惊小怪，问为何没有冰水",
+                    C: "感到正常，这是健康习惯",
+                    D: "怀疑点错了菜"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 12,
+                question: "'emo了'通常表示什么？",
+                options: {
+                    A: "兴奋激动",
+                    B: "心情低落",
+                    C: "身体不适",
+                    D: "工作繁忙"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 13,
+                question: "'安排上了'是什么意思？",
+                options: {
+                    A: "还在考虑",
+                    B: "已经安排好并执行",
+                    C: "拒绝安排",
+                    D: "需要别人安排"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 14,
+                question: "'上头'在网络语境中通常表示？",
+                options: {
+                    A: "涨价",
+                    B: "越陷越深、停不下来",
+                    C: "领导发话",
+                    D: "戴帽子"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 15,
+                question: "看到别人发'懂的都懂'，语气更接近？",
+                options: {
+                    A: "认真解释",
+                    B: "生气指责",
+                    C: "心照不宣的默认",
+                    D: "完全不懂"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 16,
+                question: "以下哪个更符合'凡尔赛'？",
+                options: {
+                    A: "直接夸耀",
+                    B: "谦虚求教",
+                    C: "含蓄炫耀",
+                    D: "自嘲低调"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 17,
+                question: "图中装饰更接近哪种中国风元素？",
+                image: "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=gold%20dragon%20motif%20on%20red%20silk%20background%20with%20traditional%20cloud%20patterns%2C%20ornamental%2C%20high%20detail%2C%20Chinese%20style&image_size=square_hd",
+                options: {
+                    A: "龙纹",
+                    B: "水波纹",
+                    C: "梅花纹",
+                    D: "竹叶纹"
+                },
+                correct_answer: "A"
+            },
+            {
+                id: 18,
+                question: "'逆天'在网络语境中的含义是？",
+                options: {
+                    A: "非常厉害",
+                    B: "违法行为",
+                    C: "天气不好",
+                    D: "运气变差"
+                },
+                correct_answer: "A"
+            },
+            {
+                id: 19,
+                question: "'阴阳怪气'更贴近哪种表达？",
+                type: 'audio',
+                audioText: "请听题：阴阳怪气更贴近哪种表达？",
+                options: {
+                    A: "真诚夸奖",
+                    B: "冷静陈述",
+                    C: "讽刺挖苦",
+                    D: "开玩笑"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 20,
+                question: "'打工人'更接近什么意思？",
+                options: {
+                    A: "创业老板",
+                    B: "职场自嘲",
+                    C: "退休人员",
+                    D: "临时工"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 21,
+                question: "以下哪种场景最常见'发红包'？",
+                options: {
+                    A: "考试作弊",
+                    B: "春节拜年",
+                    C: "办签证",
+                    D: "看电影"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 22,
+                question: "'磕CP'在网络中的含义是？",
+                options: {
+                    A: "吃糖",
+                    B: "支持某对组合的恋爱情节",
+                    C: "玩游戏",
+                    D: "看电影"
+                },
+                correct_answer: "B"
+            }
+        ];
+
+        // 新增产品核心题（The Foreigner Level Test）
+        const coreTestQuestions = [
+            {
+                id: 101,
+                question: "【听力场景模拟】如果你在饭店吃饭，服务员端来的是一壶白开水，你最恰当的反应是？",
+                type: 'audio',
+                audioText: "请听题：在饭店，服务员端来一壶白开水，你最恰当的反应是？",
+                options: {
+                    A: "礼貌地拒绝，并要求冰镇可乐。",
+                    B: "大惊小怪，询问为什么没有冰水。",
+                    C: "感到很正常，这是健康的习惯。",
+                    D: "怀疑自己点错了菜。"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 102,
+                question: "【词汇理解】朋友说：“我太emo了！” 你最好的回应是？",
+                options: {
+                    A: "询问他是否想去看电影。",
+                    B: "让他赶紧去医院。",
+                    C: "让他‘多喝热水’或‘睡一觉就好了’。",
+                    D: "给他介绍新的工作机会。"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 103,
+                question: "【习俗理解】过年期间，一个小孩对你说了一句祝福语，你最好的回应是？",
+                options: {
+                    A: "礼貌地说‘谢谢’。",
+                    B: "回赠他一句祝福。",
+                    C: "立即给他一个红包（里面最好是崭新的钞票）。",
+                    D: "询问他的学习成绩。"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 104,
+                question: "【流行语缩写】‘YYDS’在互联网上最常用的意思是？",
+                options: {
+                    A: "永远的大叔 (Uncle Forever)",
+                    B: "永远单身 (Forever Single)",
+                    C: "永远滴神 (God Forever)",
+                    D: "阴阳大事件 (Big Scandal)"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 105,
+                question: "【吐槽文化】当你描述自己周一到周五在办公室的感觉时，以下哪句网络文案最‘地道’？",
+                options: {
+                    A: "今天的天气很好，我的工作很顺利。",
+                    B: "谁懂啊！今天周三，班味儿又冲上来了，只想在工位上发烂发臭。",
+                    C: "我希望可以放假，然后去旅游，工作太累了。",
+                    D: "我感觉很疲惫，需要休息。"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 106,
+                question: "【文化常识】‘内卷’这个词的正确理解是？",
+                options: {
+                    A: "一种中国传统美食（例如卷饼）。",
+                    B: "办公室里的一种新的瑜伽动作。",
+                    C: "同行竞争激烈，导致所有人都投入过多努力却收获甚微的现象。",
+                    D: "卷起来的裤脚时尚潮流。"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 107,
+                question: "【生活App】当你需要叫外卖时，以下哪个选项是最不常用的方式？",
+                options: {
+                    A: "饿了么",
+                    B: "美团外卖",
+                    C: "微信小程序",
+                    D: "电话叫餐"
+                },
+                correct_answer: "D"
+            },
+            {
+                id: 108,
+                question: "【梗语理解】当有人在弹幕上发‘泰裤辣’，他想表达的意思是？",
+                options: {
+                    A: "裤子很贵很酷（太酷了）。",
+                    B: "裤子很紧，很难受。",
+                    C: "用带口音、夸张情绪表达‘太酷了/太厉害了’。",
+                    D: "裤子太旧了。"
+                },
+                correct_answer: "C"
+            },
+            {
+                id: 109,
+                question: "【网络身份】在简中互联网上，以下哪种行为最容易被称为‘显眼包’？",
+                options: {
+                    A: "默默做自己的事情。",
+                    B: "在大庭广众之下做出夸张的、引人注目的滑稽举动。",
+                    C: "不参加任何社交活动。",
+                    D: "认真学习。"
+                },
+                correct_answer: "B"
+            },
+            {
+                id: 110,
+                question: "【深度吐槽】当你想表达不满但不想直接批评时，你最可能使用哪种网络表达方式？",
+                options: {
+                    A: "直接开骂。",
+                    B: "礼貌地提出建议。",
+                    C: "阴阳怪气或凡尔赛式的嘲讽。",
+                    D: "写一篇长篇大论的分析。"
+                },
+                correct_answer: "C"
+            }
+        ];
+
+        // 合并更多题库来源
+        const questionsAll = questions.concat(coreTestQuestions);
+
+        // 评价标准
+        const evaluationCriteria = [
+            {
+                minScore: 0,
+                maxScore: 3,
+                level: "HSK 1-3 级",
+                title: "纯度 99% 的大冤种（懵）",
+                description: "还在使用现金？你把'微信'看成了'微波炉'。请勿独自搭乘出租车！"
+            },
+            {
+                minScore: 4,
+                maxScore: 6,
+                level: "HSK 4 级",
+                title: "栓 Q 级野生翻译官（初级觉醒）",
+                description: "你能分清宫保鸡丁和鱼香肉丝，能勉强靠翻译软件生存，但你在听到'YYDS'时依然会困惑。"
+            },
+            {
+                minScore: 7,
+                maxScore: 8,
+                level: "HSK 5 级",
+                title: "老资历的显眼包（半永久国人）",
+                description: "你开始用九宫格图文配'谁懂啊'和'emo'。你分得清凡尔赛和阴阳怪气，可以熟练地在某团上喊'搞快点！'"
+            },
+            {
+                minScore: 9,
+                maxScore: 10,
+                level: "HSK 6 级",
+                title: "已通过'电子户口'认证（最终形态）",
+                description: "恭喜！你的灵魂是纯正的中国制造。你已掌握全部抽象艺术，请立刻上户口！"
+            }
+        ];
+
+        // DOM元素
+        const elements = {
+            startPage: document.getElementById('startPage'),
+            quizPage: document.getElementById('quizPage'),
+            resultPage: document.getElementById('resultPage'),
+            startBtn: document.getElementById('startBtn'),
+            nextBtn: document.getElementById('nextBtn'),
+            restartBtn: document.getElementById('restartBtn'),
+            shareBtn: document.getElementById('shareBtn'),
+            progressText: document.getElementById('progressText'),
+            timer: document.getElementById('timer'),
+            progressFill: document.getElementById('progressFill'),
+            questionText: document.getElementById('questionText'),
+            optionsContainer: document.getElementById('optionsContainer'),
+            scoreText: document.getElementById('scoreText'),
+            levelBadge: document.getElementById('levelBadge'),
+            resultTitle: document.getElementById('resultTitle'),
+            resultDescription: document.getElementById('resultDescription'),
+            scoreCircle: document.getElementById('scoreCircle'),
+            shareCanvas: document.getElementById('shareCanvas'),
+            audioControl: document.getElementById('audioControl'),
+            audioPlayBtn: document.getElementById('audioPlayBtn'),
+            questionImage: document.getElementById('questionImage')
+            ,imageFallback: document.getElementById('imageFallback')
+        };
+
+        // 页面状态切换
+        function switchPage(pageName) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            switch(pageName) {
+                case 'start':
+                    elements.startPage.classList.add('active');
+                    break;
+                case 'quiz':
+                    elements.quizPage.classList.add('active');
+                    break;
+                case 'result':
+                    elements.resultPage.classList.add('active');
+                    break;
+            }
+            
+            appState.currentState = pageName;
+        }
+
+        // 开始考试
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function pickRandomQuestions(all, count) {
+            return shuffle(all).slice(0, count);
+        }
+
+        function pickRandomQuestionsWithQuota(all, count, quota = { audio: 1, image: 0 }) {
+            const byId = (q) => q.id;
+            const pool = quota.image === 0 ? all.filter(q => !q.image) : all;
+            const audioQs = pool.filter(q => q.type === 'audio');
+            const imageQs = quota.image > 0 ? pool.filter(q => !!q.image) : [];
+            const chosen = new Map();
+
+            function pickFrom(list, n) {
+                const pool = shuffle(list);
+                for (let i = 0; i < pool.length && n > 0; i++) {
+                    const q = pool[i];
+                    if (!chosen.has(byId(q))) {
+                        chosen.set(byId(q), q);
+                        n--;
+                    }
+                }
+            }
+
+            // Ensure quotas
+            if (quota.audio > 0 && audioQs.length > 0) pickFrom(audioQs, quota.audio);
+            if (quota.image > 0 && imageQs.length > 0) pickFrom(imageQs, quota.image);
+
+            // Fill the rest
+            const remaining = count - chosen.size;
+            if (remaining > 0) {
+                const others = pool.filter(q => !chosen.has(byId(q)));
+                const pool = shuffle(others).slice(0, remaining);
+                pool.forEach(q => chosen.set(byId(q), q));
+            }
+
+            // If still not enough (rare), fall back to random from all
+            if (chosen.size < count) {
+                const pool = shuffle(pool).slice(0, count);
+                pool.forEach(q => chosen.set(byId(q), q));
+            }
+
+            return Array.from(chosen.values()).slice(0, count);
+        }
+
+        function startQuiz() {
+            appState.currentQuestion = 0;
+            appState.userAnswers = [];
+            appState.score = 0;
+            appState.selectedOption = null;
+            try {
+                appState.quizQuestions = pickRandomQuestionsWithQuota(questionsAll, 10, { audio: 1, image: 1 });
+                if (!Array.isArray(appState.quizQuestions) || appState.quizQuestions.length === 0) {
+                    appState.quizQuestions = questionsAll.slice(0, 10);
+                }
+            } catch (e) {
+                appState.quizQuestions = questionsAll.slice(0, 10);
+            }
+            
+            switchPage('quiz');
+            loadQuestion();
+        }
+
+        // 加载题目
+        function preloadImage(url) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = url;
+            });
+        }
+
+        function loadQuestion() {
+            let question = appState.quizQuestions[appState.currentQuestion];
+            if (!question) {
+                appState.quizQuestions = questions.slice(0, 10);
+                appState.currentQuestion = 0;
+                question = appState.quizQuestions[0];
+            }
+            const token = ++appState.imageLoadToken;
+            
+            // 更新进度信息
+            elements.progressText.textContent = `第 ${appState.currentQuestion + 1} 题 / 共 ${appState.quizQuestions.length} 题`;
+            elements.progressFill.style.width = `${((appState.currentQuestion + 1) / appState.quizQuestions.length) * 100}%`;
+            
+            // 更新题目文本
+            try {
+                elements.questionText.textContent = question.question;
+                if (question.type === 'audio') {
+                    elements.audioControl.classList.remove('hidden');
+                    elements.audioPlayBtn.onclick = () => speak(question.audioText || question.question);
+                    setTimeout(() => {
+                        try { speak(question.audioText || question.question); } catch(e) {}
+                    }, 150);
+                } else {
+                    elements.audioControl.classList.add('hidden');
+                    elements.audioPlayBtn.onclick = null;
+                }
+                // 先清理上一题的图片状态
+                elements.questionImage.classList.add('hidden');
+                elements.questionImage.removeAttribute('src');
+                elements.imageFallback.classList.add('hidden');
+
+                if (question.image) {
+                    preloadImage(question.image)
+                        .then(() => {
+                            if (token !== appState.imageLoadToken) return; // 忽略过期加载
+                            elements.questionImage.src = question.image;
+                            elements.questionImage.classList.remove('hidden');
+                            elements.imageFallback.classList.add('hidden');
+                        })
+                        .catch(() => {
+                            if (token !== appState.imageLoadToken) return;
+                            elements.questionImage.classList.add('hidden');
+                            elements.questionImage.removeAttribute('src');
+                            elements.imageFallback.textContent = '🐉 图片加载失败，已显示示意图';
+                            elements.imageFallback.classList.remove('hidden');
+                        });
+                }
+            } catch (e) {
+                elements.questionText.textContent = '题目加载异常，已为你切换为备用题集';
+                appState.quizQuestions = questions.slice(0, 10);
+                appState.currentQuestion = 0;
+                question = appState.quizQuestions[0];
+            }
+            
+            // 生成选项
+            elements.optionsContainer.innerHTML = '';
+            try {
+                const shuffled = shuffle(Object.entries(question.options));
+                shuffled.forEach(([key, value]) => {
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'option-btn';
+                    optionBtn.setAttribute('data-option', key);
+                    optionBtn.textContent = value;
+                    optionBtn.addEventListener('click', () => selectOption(key));
+                    elements.optionsContainer.appendChild(optionBtn);
+                });
+            } catch (e) {
+                Object.entries(question.options || {A:'选项A',B:'选项B',C:'选项C',D:'选项D'}).forEach(([key, value]) => {
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'option-btn';
+                    optionBtn.setAttribute('data-option', key);
+                    optionBtn.textContent = value;
+                    optionBtn.addEventListener('click', () => selectOption(key));
+                    elements.optionsContainer.appendChild(optionBtn);
+                });
+            }
+            
+            // 重置状态
+            appState.selectedOption = null;
+            appState.timeLeft = 30;
+            elements.nextBtn.disabled = true;
+            elements.timer.classList.remove('warning');
+            
+            // 开始倒计时
+            startTimer();
+        }
+
+        // 选择选项
+        function selectOption(option) {
+            // 移除之前的选中状态
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // 添加新的选中状态
+            const selectedBtn = document.querySelector(`[data-option="${option}"]`);
+            selectedBtn.classList.add('selected');
+            
+            appState.selectedOption = option;
+            elements.nextBtn.disabled = false;
+            
+            // 保存答案
+            appState.userAnswers[appState.currentQuestion] = option;
+        }
+
+        // 下一题
+        function nextQuestion() {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            clearInterval(appState.timer);
+            
+            if (appState.currentQuestion < appState.quizQuestions.length - 1) {
+                appState.currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // 倒计时
+        function startTimer() {
+            clearInterval(appState.timer);
+            
+            appState.timer = setInterval(() => {
+                appState.timeLeft--;
+                elements.timer.textContent = appState.timeLeft;
+                
+                if (appState.timeLeft <= 5) {
+                    elements.timer.classList.add('warning');
+                }
+                
+                if (appState.timeLeft <= 0) {
+                    clearInterval(appState.timer);
+                    // 如果没有选择答案，自动选择第一个
+                    if (!appState.selectedOption) {
+                        selectOption('A');
+                    }
+                    setTimeout(() => nextQuestion(), 500);
+                }
+            }, 1000);
+        }
+
+        // 显示结果
+        function showResult() {
+            // 计算得分
+            appState.score = 0;
+            appState.userAnswers.forEach((answer, index) => {
+                if (answer === appState.quizQuestions[index].correct_answer) {
+                    appState.score++;
+                }
+            });
+            
+            // 找到对应的评价
+            const evaluation = evaluationCriteria.find(criteria => appState.score >= criteria.minScore && appState.score <= criteria.maxScore);
+            
+            // 更新结果页面
+            elements.scoreText.textContent = `${appState.score}/${appState.quizQuestions.length}`;
+            elements.levelBadge.textContent = evaluation.level;
+            elements.resultTitle.textContent = evaluation.title;
+            elements.resultDescription.textContent = evaluation.description;
+            
+            // 更新分数圆圈
+            const scoreDegree = (appState.score / appState.quizQuestions.length) * 360;
+            elements.scoreCircle.style.setProperty('--score-deg', `${scoreDegree}deg`);
+            
+            // 保存结果到本地存储
+            saveResult();
+            
+            switchPage('result');
+            launchConfetti();
+        }
+
+        // 重新开始
+        function restart() {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            switchPage('start');
+        }
+
+        function speak(text) {
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                const voices = window.speechSynthesis.getVoices();
+                const zh = voices.find(v => (v.lang || '').toLowerCase().startsWith('zh'));
+                if (zh) utter.voice = zh;
+                utter.lang = zh ? zh.lang : 'zh-CN';
+                utter.rate = 1;
+                utter.pitch = 1;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        // 保存结果到本地存储
+        function saveResult() {
+            try {
+                const result = {
+                    score: appState.score,
+                    level: evaluationCriteria.find(criteria => 
+                        appState.score >= criteria.minScore && appState.score <= criteria.maxScore
+                    ).level,
+                    title: evaluationCriteria.find(criteria => 
+                        appState.score >= criteria.minScore && appState.score <= criteria.maxScore
+                    ).title,
+                    description: evaluationCriteria.find(criteria => 
+                        appState.score >= criteria.minScore && appState.score <= criteria.maxScore
+                    ).description,
+                    timestamp: Date.now()
+                };
+                
+                localStorage.setItem('foreigner_exam_last_result', JSON.stringify(result));
+            } catch (error) {
+                console.log('本地存储不支持，跳过结果保存');
+            }
+        }
+
+        function addRipple(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+            ripple.className = 'ripple';
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+            e.currentTarget.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 650);
+        }
+
+        function launchConfetti() {
+            const colors = ['#DC143C', '#FFD700', '#FF8C00', '#32CD32'];
+            for (let i = 0; i < 24; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                c.style.transform = `rotate(${Math.random()*180}deg)`;
+                c.style.animationDuration = (2 + Math.random()*2) + 's';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 7000);
+            }
+        }
+
+        function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split('');
+            let line = '';
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i];
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && i > 0) {
+                    ctx.fillText(line, x, y);
+                    line = words[i];
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, x, y);
+            return y;
+        }
+
+        function generateShareImage() {
+            try {
+                const canvas = elements.shareCanvas;
+                const ctx = canvas.getContext('2d');
+                canvas.width = 600;
+                canvas.height = 800;
+                const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                gradient.addColorStop(0, '#DC143C');
+                gradient.addColorStop(1, '#B22222');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#FFD700';
+                ctx.lineWidth = 8;
+                ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+                ctx.fillStyle = '#FFD700';
+                ctx.font = 'bold 48px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('外国人等级考试', canvas.width / 2, 120);
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 72px Arial';
+                ctx.fillText(elements.scoreText.textContent, canvas.width / 2, 220);
+                ctx.font = 'bold 36px Arial';
+                ctx.fillStyle = '#FFD700';
+                ctx.fillText(elements.levelBadge.textContent, canvas.width / 2, 280);
+                ctx.font = 'bold 32px Arial';
+                ctx.fillStyle = 'white';
+                ctx.fillText(elements.resultTitle.textContent, canvas.width / 2, 340);
+                const description = elements.resultDescription.textContent;
+                const maxWidth = 500;
+                const lineHeight = 40;
+                let y = 420;
+                ctx.font = '24px Arial';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                y = drawWrappedText(ctx, description, canvas.width / 2, y, maxWidth, lineHeight);
+                ctx.font = '20px Arial';
+                ctx.fillStyle = '#FFD700';
+                ctx.fillText('扫描二维码，测试你的等级', canvas.width / 2, 720);
+                const shareUrl = window.location.origin + window.location.pathname;
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = function() {
+                    const qrSize = 180;
+                    const x = (canvas.width - qrSize) / 2;
+                    const yPos = 520;
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(x - 8, yPos - 8, qrSize + 16, qrSize + 16);
+                    ctx.drawImage(img, x, yPos, qrSize, qrSize);
+                    canvas.toBlob(function(blob) {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `外国人等级考试_${elements.scoreText.textContent}_${elements.levelBadge.textContent}.png`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    });
+                    const preview = document.getElementById('qrPreview');
+                    preview.innerHTML = '';
+                    const previewImg = new Image();
+                    previewImg.src = img.src;
+                    previewImg.style.width = '160px';
+                    previewImg.style.height = '160px';
+                    preview.classList.remove('hidden');
+                    preview.appendChild(previewImg);
+                };
+                img.onerror = function() {
+                    canvas.toBlob(function(blob) {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `外国人等级考试_${elements.scoreText.textContent}_${elements.levelBadge.textContent}.png`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    });
+                };
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(shareUrl);
+                alert('分享图生成中，请稍候…');
+            } catch (error) {
+                alert('抱歉，您的浏览器不支持生成分享图功能。');
+            }
+        }
+
+        // 事件监听
+        elements.startBtn.addEventListener('click', (e) => { addRipple(e); startQuiz(); });
+        elements.nextBtn.addEventListener('click', (e) => { addRipple(e); nextQuestion(); });
+        elements.restartBtn.addEventListener('click', (e) => { addRipple(e); restart(); });
+        elements.shareBtn.addEventListener('click', (e) => { addRipple(e); generateShareImage(); });
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查是否有保存的结果
+            try {
+                const savedResult = localStorage.getItem('foreigner_exam_last_result');
+                if (savedResult) {
+                    const result = JSON.parse(savedResult);
+                    console.log('发现上次测试结果:', result);
+                }
+            } catch (error) {
+                console.log('本地存储不支持');
+            }
+        });
+    </script>
+</body>
+</html>
